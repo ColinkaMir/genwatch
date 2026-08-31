@@ -91,10 +91,6 @@ rarely moves.
 - Collection is hourly, so any timestamp here means "within the last hour", not "at that minute".
 - The portal aggregate can lag the chain. That gap is displayed, not hidden.
 
-## License
-
-MIT. Built by [ProofLines](https://prooflines.org), a Lido DVT operator on SSV and Obol.
-
 ## The contract
 
 `contracts/validator_watch.py` is the part that cannot live off chain.
@@ -121,3 +117,7 @@ schema is committed as `contracts/validator_watch.abi.json`.
 Known snag worth writing down: `genvm-lint 0.11.0` suggests runner
 `1zr6nqk597d97kg0dyxg0shhrykx5v02zjgnyrajapy4wlqvfvwh`, and then fails to load it with
 `No module named 'genlayer.py'`. The contract therefore pins the runner that actually validates.
+
+## License
+
+MIT. Built by [ProofLines](https://prooflines.org), a Lido DVT operator on SSV and Obol.
