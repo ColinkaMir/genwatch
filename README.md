@@ -94,3 +94,30 @@ rarely moves.
 ## License
 
 MIT. Built by [ProofLines](https://prooflines.org), a Lido DVT operator on SSV and Obol.
+
+## The contract
+
+`contracts/validator_watch.py` is the part that cannot live off chain.
+
+An operator registers an endpoint together with the promise it makes about it: a key in the JSON
+response and the value that means healthy. `check()` then verifies that promise. Leader and
+validators fetch the endpoint independently, each derives the same short verdict, and the equivalence
+principle refuses to write anything they do not agree on. Only the verdict enters consensus, never
+the raw body: bodies carry timestamps and counters that differ between two fetches a second apart.
+
+`sla_met(node_id, min_bps)` is deliberately the smallest possible question, because the next step is
+an escrow that releases or refunds against it and should not have to understand any bookkeeping.
+
+Linting requires Python 3.12: the GenLayer SDK uses PEP 695 generics, so a 3.10 host cannot load it.
+
+```bash
+docker run --rm -v "$PWD":/w -w /w python:3.12-slim \
+  sh -c "pip install -q genvm-linter && genvm-lint check contracts/validator_watch.py"
+```
+
+Current state: `lint passed (3 checks)`, `validation passed`, 6 methods (4 view, 2 write). The ABI
+schema is committed as `contracts/validator_watch.abi.json`.
+
+Known snag worth writing down: `genvm-lint 0.11.0` suggests runner
+`1zr6nqk597d97kg0dyxg0shhrykx5v02zjgnyrajapy4wlqvfvwh`, and then fails to load it with
+`No module named 'genlayer.py'`. The contract therefore pins the runner that actually validates.

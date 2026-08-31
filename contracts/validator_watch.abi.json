@@ -1,0 +1,91 @@
+{
+  "ctor": {
+    "params": [],
+    "kwparams": {}
+  },
+  "methods": {
+    "check": {
+      "params": [
+        [
+          "node_id",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": false,
+      "ret": "string",
+      "payable": false
+    },
+    "get_target": {
+      "params": [
+        [
+          "node_id",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": true,
+      "ret": "dict"
+    },
+    "list_targets": {
+      "params": [],
+      "kwparams": {},
+      "readonly": true,
+      "ret": [
+        {
+          "$rep": "string"
+        }
+      ]
+    },
+    "register": {
+      "params": [
+        [
+          "node_id",
+          "string"
+        ],
+        [
+          "url",
+          "string"
+        ],
+        [
+          "expect_key",
+          "string"
+        ],
+        [
+          "expect_value",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": false,
+      "ret": "null",
+      "payable": false
+    },
+    "sla_met": {
+      "params": [
+        [
+          "node_id",
+          "string"
+        ],
+        [
+          "min_bps",
+          "int"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": true,
+      "ret": "bool"
+    },
+    "uptime_bps": {
+      "params": [
+        [
+          "node_id",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": true,
+      "ret": "int"
+    }
+  }
+}
