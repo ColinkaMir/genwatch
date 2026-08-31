@@ -1,0 +1,357 @@
+{
+ "generated_at": "2026-08-31T09:18:30Z",
+ "source": {
+  "wallets": "https://portal-admin.genlayer.foundation/api/v1/validators/wallets/",
+  "telemetry": "https://portal-admin.genlayer.foundation/api/v1/validators/wallets/wall-of-shame/",
+  "note": "Second-hand: these are the Foundation's own aggregates, not our own measurement."
+ },
+ "collection": {
+  "runs_ok": 12,
+  "runs_failed": 0,
+  "first": "2026-08-27T20:57:36Z",
+  "last": "2026-08-31T09:18:30Z",
+  "age_hours": 0.1
+ },
+ "now": {
+  "ts": "2026-08-31T09:18:30Z",
+  "active": 68,
+  "quarantined": 9,
+  "inactive": 57,
+  "total": 135
+ },
+ "series": [
+  {
+   "ts": "2026-08-30T23:02:34Z",
+   "active": 68,
+   "quarantined": 9,
+   "inactive": 57,
+   "total": 135
+  },
+  {
+   "ts": "2026-08-31T00:01:59Z",
+   "active": 69,
+   "quarantined": 8,
+   "inactive": 57,
+   "total": 135
+  },
+  {
+   "ts": "2026-08-31T01:03:57Z",
+   "active": 69,
+   "quarantined": 8,
+   "inactive": 57,
+   "total": 135
+  },
+  {
+   "ts": "2026-08-31T02:02:32Z",
+   "active": 69,
+   "quarantined": 8,
+   "inactive": 57,
+   "total": 135
+  },
+  {
+   "ts": "2026-08-31T03:02:49Z",
+   "active": 69,
+   "quarantined": 8,
+   "inactive": 57,
+   "total": 135
+  },
+  {
+   "ts": "2026-08-31T04:03:23Z",
+   "active": 69,
+   "quarantined": 8,
+   "inactive": 57,
+   "total": 135
+  },
+  {
+   "ts": "2026-08-31T05:00:59Z",
+   "active": 69,
+   "quarantined": 8,
+   "inactive": 57,
+   "total": 135
+  },
+  {
+   "ts": "2026-08-31T06:01:42Z",
+   "active": 69,
+   "quarantined": 8,
+   "inactive": 57,
+   "total": 135
+  },
+  {
+   "ts": "2026-08-31T07:03:56Z",
+   "active": 69,
+   "quarantined": 8,
+   "inactive": 57,
+   "total": 135
+  },
+  {
+   "ts": "2026-08-31T08:00:41Z",
+   "active": 68,
+   "quarantined": 9,
+   "inactive": 57,
+   "total": 135
+  },
+  {
+   "ts": "2026-08-31T09:01:52Z",
+   "active": 68,
+   "quarantined": 9,
+   "inactive": 57,
+   "total": 135
+  },
+  {
+   "ts": "2026-08-31T09:18:30Z",
+   "active": 68,
+   "quarantined": 9,
+   "inactive": 57,
+   "total": 135
+  }
+ ],
+ "telemetry": {
+  "n": 76,
+  "metrics_off": 12,
+  "logs_off": 17,
+  "stale_version": 30,
+  "streak_zero": 21,
+  "rows": [
+   {
+    "moniker": "",
+    "network": "asimov",
+    "metrics_status": "shame",
+    "logs_status": "shame",
+    "clean_streak_days": 0,
+    "metrics_shame_started_at": "2026-08-29T02:21:00.210333Z",
+    "logs_shame_started_at": "2026-08-29T02:21:00.210333Z",
+    "version_shame_started_at": "2026-08-08T21:36:47.400312Z"
+   },
+   {
+    "moniker": "01node",
+    "network": "bradbury",
+    "metrics_status": "shame",
+    "logs_status": "shame",
+    "clean_streak_days": 0,
+    "metrics_shame_started_at": "2026-07-07T23:39:34.241693Z",
+    "logs_shame_started_at": "2026-07-07T23:39:34.241693Z",
+    "version_shame_started_at": "2026-08-08T21:36:48.593001Z"
+   },
+   {
+    "moniker": "Blockscope",
+    "network": "asimov",
+    "metrics_status": "on",
+    "logs_status": "shame",
+    "clean_streak_days": 0,
+    "metrics_shame_started_at": null,
+    "logs_shame_started_at": "2026-07-06T13:30:26.694403Z",
+    "version_shame_started_at": null
+   },
+   {
+    "moniker": "Citadel.one",
+    "network": "asimov",
+    "metrics_status": "shame",
+    "logs_status": "shame",
+    "clean_streak_days": 0,
+    "metrics_shame_started_at": "2026-08-29T02:21:00.210333Z",
+    "logs_shame_started_at": "2026-08-29T02:21:00.210333Z",
+    "version_shame_started_at": "2026-08-08T21:36:47.400312Z"
+   },
+   {
+    "moniker": "Coinage-x-DAIC",
+    "network": "asimov",
+    "metrics_status": "shame",
+    "logs_status": "shame",
+    "clean_streak_days": 0,
+    "metrics_shame_started_at": "2026-06-04T18:02:18.259582Z",
+    "logs_shame_started_at": "2026-06-04T18:02:18.259582Z",
+    "version_shame_started_at": "2026-08-08T21:36:47.400312Z"
+   },
+   {
+    "moniker": "Encapsulate",
+    "network": "bradbury",
+    "metrics_status": "on",
+    "logs_status": "shame",
+    "clean_streak_days": 0,
+    "metrics_shame_started_at": null,
+    "logs_shame_started_at": "2026-07-07T23:39:34.241693Z",
+    "version_shame_started_at": null
+   },
+   {
+    "moniker": "Encapsulate",
+    "network": "asimov",
+    "metrics_status": "on",
+    "logs_status": "shame",
+    "clean_streak_days": 0,
+    "metrics_shame_started_at": null,
+    "logs_shame_started_at": "2026-06-04T18:02:18.259582Z",
+    "version_shame_started_at": null
+   },
+   {
+    "moniker": "Ethernodes",
+    "network": "asimov",
+    "metrics_status": "on",
+    "logs_status": "on",
+    "clean_streak_days": 0,
+    "metrics_shame_started_at": null,
+    "logs_shame_started_at": null,
+    "version_shame_started_at": "2026-08-08T21:36:47.400312Z"
+   }
+  ]
+ },
+ "chain": {
+  "asimov": {
+   "network": "asimov",
+   "ts": "2026-08-31T09:18:30Z",
+   "validators_count": 50,
+   "active_count": 48,
+   "joined_count": 53,
+   "quarantined": 7,
+   "min_stake": "42000000000000000000000",
+   "error": null
+  },
+  "bradbury": {
+   "network": "bradbury",
+   "ts": "2026-08-31T09:18:30Z",
+   "validators_count": 46,
+   "active_count": 29,
+   "joined_count": 51,
+   "quarantined": 3,
+   "min_stake": "42000000000000000000000",
+   "error": null
+  }
+ },
+ "chain_series": [
+  {
+   "ts": "2026-08-31T09:18:30Z",
+   "network": "asimov",
+   "active_count": 48,
+   "quarantined": 7
+  },
+  {
+   "ts": "2026-08-31T09:18:30Z",
+   "network": "bradbury",
+   "active_count": 29,
+   "quarantined": 3
+  }
+ ],
+ "churn": [
+  {
+   "ts": "2026-08-29T08:00:16Z",
+   "n": 6
+  },
+  {
+   "ts": "2026-08-29T20:03:17Z",
+   "n": 2
+  },
+  {
+   "ts": "2026-08-29T22:02:01Z",
+   "n": 2
+  },
+  {
+   "ts": "2026-08-30T06:03:43Z",
+   "n": 1
+  },
+  {
+   "ts": "2026-08-31T00:01:59Z",
+   "n": 1
+  },
+  {
+   "ts": "2026-08-31T08:00:41Z",
+   "n": 1
+  }
+ ],
+ "events": [
+  {
+   "ts": "2026-08-31T08:00:41Z",
+   "moniker": "Chainbase",
+   "network": "asimov",
+   "field": "status",
+   "old": "active",
+   "new": "quarantined"
+  },
+  {
+   "ts": "2026-08-31T02:02:32Z",
+   "moniker": "Validatrium",
+   "network": "asimov",
+   "field": "clean_streak_days",
+   "old": "2",
+   "new": "3"
+  },
+  {
+   "ts": "2026-08-31T02:02:32Z",
+   "moniker": "Tecnodes",
+   "network": "asimov",
+   "field": "clean_streak_days",
+   "old": "2",
+   "new": "3"
+  },
+  {
+   "ts": "2026-08-31T02:02:32Z",
+   "moniker": "Synergy_Nodes",
+   "network": "bradbury",
+   "field": "clean_streak_days",
+   "old": "0",
+   "new": "1"
+  },
+  {
+   "ts": "2026-08-31T02:02:32Z",
+   "moniker": "StakingCabin",
+   "network": "asimov",
+   "field": "clean_streak_days",
+   "old": "2",
+   "new": "3"
+  },
+  {
+   "ts": "2026-08-31T02:02:32Z",
+   "moniker": "StakingCabin",
+   "network": "bradbury",
+   "field": "clean_streak_days",
+   "old": "2",
+   "new": "3"
+  },
+  {
+   "ts": "2026-08-31T02:02:32Z",
+   "moniker": "STAKEME",
+   "network": "asimov",
+   "field": "clean_streak_days",
+   "old": "2",
+   "new": "3"
+  },
+  {
+   "ts": "2026-08-31T02:02:32Z",
+   "moniker": "SenseiNode",
+   "network": "asimov",
+   "field": "clean_streak_days",
+   "old": "2",
+   "new": "3"
+  },
+  {
+   "ts": "2026-08-31T02:02:32Z",
+   "moniker": "RubyNodes",
+   "network": "asimov",
+   "field": "clean_streak_days",
+   "old": "2",
+   "new": "3"
+  },
+  {
+   "ts": "2026-08-31T02:02:32Z",
+   "moniker": "RubyNodes",
+   "network": "bradbury",
+   "field": "clean_streak_days",
+   "old": "5",
+   "new": "6"
+  },
+  {
+   "ts": "2026-08-31T02:02:32Z",
+   "moniker": "pops-team",
+   "network": "asimov",
+   "field": "clean_streak_days",
+   "old": "1",
+   "new": "2"
+  },
+  {
+   "ts": "2026-08-31T02:02:32Z",
+   "moniker": "PathrockNetwork",
+   "network": "bradbury",
+   "field": "clean_streak_days",
+   "old": "2",
+   "new": "3"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+# собранные данные, не для репозитория: их место на сервере
+data/genwatch.db
+data/raw/
+data/export/
+__pycache__/
+*.pyc

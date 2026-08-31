@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GenWatch — GenLayer validator set health</title>
+<meta name="description" content="Open history of the GenLayer validator set: status movement, telemetry compliance and per-node events. The portal shows a snapshot, this records the change.">
+<style>
+  :root{
+    color-scheme: light dark;
+    --surface-1:#fcfcfb; --surface-2:#f4f4f2; --line:#e2e2dd;
+    --text-primary:#0b0b0b; --text-secondary:#52514e; --text-muted:#77766f;
+    --series-1:#2a78d6; --series-2:#eb6834; --series-3:#1baf7a;
+    --good:#0ca30c; --warning:#fab219; --serious:#ec835a; --critical:#d03b3b;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:where(:not([data-theme="light"])){
+      --surface-1:#1a1a19; --surface-2:#222221; --line:#35342f;
+      --text-primary:#ffffff; --text-secondary:#c3c2b7; --text-muted:#94938a;
+      --series-1:#3987e5; --series-2:#d95926; --series-3:#199e70;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--surface-1);color:var(--text-primary);
+    font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1060px;margin:0 auto;padding:32px 20px 64px}
+  h1{font-size:26px;margin:0 0 6px;letter-spacing:-.01em}
+  h2{font-size:17px;margin:36px 0 12px;font-weight:600}
+  .sub{color:var(--text-secondary);margin:0 0 4px}
+  .meta{color:var(--text-muted);font-size:13px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0 8px}
+  .tile{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .tile .k{font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.04em}
+  .tile .v{font-size:30px;font-weight:650;letter-spacing:-.02em;margin-top:4px;
+    font-variant-numeric:tabular-nums}
+  .tile .n{font-size:12px;color:var(--text-muted);margin-top:2px}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin:2px 0 10px;font-size:13px;color:var(--text-secondary)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .sw{width:10px;height:10px;border-radius:3px;display:inline-block}
+  figure{margin:0}
+  svg{display:block;width:100%;height:auto;overflow:visible}
+  .bar-row{display:grid;grid-template-columns:210px 1fr 62px;gap:12px;align-items:center;
+    padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .bar-track{background:var(--surface-2);border-radius:4px;height:12px;position:relative}
+  .bar-fill{height:12px;border-radius:4px}
+  .num{text-align:right;font-variant-numeric:tabular-nums;color:var(--text-secondary)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--text-secondary);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+  td.mono,th.mono{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--text-secondary)}
+  .pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:1px 8px;border-radius:99px;
+    border:1px solid var(--line);background:var(--surface-2);color:var(--text-secondary)}
+  .fresh{border-color:color-mix(in oklab,var(--good) 45%,var(--line))}
+  .stale{border-color:color-mix(in oklab,var(--critical) 55%,var(--line))}
+  footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
+    color:var(--text-muted);font-size:13px}
+  a{color:inherit}
+  .tip{position:fixed;pointer-events:none;background:var(--surface-2);border:1px solid var(--line);
+    border-radius:8px;padding:8px 10px;font-size:12.5px;opacity:0;transition:opacity .08s;
+    box-shadow:0 6px 20px rgba(0,0,0,.14);z-index:5;white-space:nowrap}
+  .empty{color:var(--text-muted);font-size:14px;padding:14px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>GenWatch</h1>
+  <p class="sub">Open history of the GenLayer validator set. The portal shows what is true right now.
+     This records what changed.</p>
+  <p class="meta" id="freshness"></p>
+
+  <div class="tiles" id="tiles"></div>
+
+  <h2>Status of the set over time</h2>
+  <div class="legend" id="legend"></div>
+  <figure><svg id="chart" viewBox="0 0 900 300" role="img"
+    aria-label="Node counts by status over time"></svg></figure>
+  <p class="meta" id="chart-note"></p>
+
+  <h2>Chain against portal</h2>
+  <div id="chain"></div>
+  <p class="meta">Left column is read straight from the staking contract over the public RPC, so it
+     is first hand. Right column is the portal aggregate. When the two disagree, the contract is the
+     record and the portal is a derived view of it.</p>
+
+  <h2>How much the set moves</h2>
+  <div id="churn"></div>
+  <p class="meta">Status changes recorded per collection run. Quarantine here is not an incident by
+     itself: nodes leave and return across epochs, and the swing is the normal state of this network
+     rather than an event. That pattern is invisible in a snapshot, which is the reason to record it.</p>
+
+  <h2>Telemetry discipline of active nodes</h2>
+  <div id="telemetry"></div>
+  <p class="meta">Counted per node, not per operator. One operator can run up to four nodes.
+     The source table lists every active node, including those in good standing.</p>
+
+  <h2>Recent changes</h2>
+  <table id="events"><thead><tr>
+    <th class="mono">Time (UTC)</th><th>Node</th><th>Network</th><th>Field</th><th>Change</th>
+  </tr></thead><tbody></tbody></table>
+  <p class="meta" id="events-note"></p>
+
+  <h2>Active nodes, full table</h2>
+  <table id="nodes"><thead><tr>
+    <th>Node</th><th>Network</th><th>Metrics</th><th>Logs</th><th>Version</th>
+    <th class="mono">Clean streak</th>
+  </tr></thead><tbody></tbody></table>
+
+  <footer>
+    Data comes from two public GenLayer Portal endpoints,
+    <code>/validators/wallets/</code> and <code>/validators/wallets/wall-of-shame/</code>.
+    Those are the Foundation's own aggregates, so status and telemetry here are second-hand and
+    inherit whatever their pipeline reports. Collection runs hourly and keeps failed runs on record,
+    so a gap in the data is visible rather than silent.
+    Built by <a href="https://prooflines.org">ProofLines</a>, a Lido DVT operator on SSV and Obol.
+  </footer>
+</div>
+<div class="tip" id="tip"></div>
+<script>
+const F = { active:'var(--series-1)', quarantined:'var(--series-2)', inactive:'var(--series-3)' };
+const tip = document.getElementById('tip');
+const fmt = t => t ? t.slice(5,10)+' '+t.slice(11,16) : '';
+
+// Стейк приходит в wei: 24 знака в таблице читать невозможно, поэтому переводим
+// в GEN и показываем дельту со знаком. Остальные поля отдаём как есть.
+const gen = v => Number(BigInt(v)/10n**15n)/1000;
+function change(e){
+  if(e.field==='v_stake' || e.field==='d_stake'){
+    try{
+      const a=gen(e.old), b=gen(e.new), d=b-a;
+      const col = d<0 ? 'var(--critical)' : 'var(--good)';
+      return `${a.toLocaleString('en-US',{maximumFractionDigits:0})} → ` +
+             `${b.toLocaleString('en-US',{maximumFractionDigits:0})} GEN ` +
+             `<span style="color:${col}">(${d>0?'+':''}${d.toLocaleString('en-US',{maximumFractionDigits:0})})</span>`;
+    }catch(_){ /* если формат изменится, показываем сырьё, а не пустоту */ }
+  }
+  return `${e.old} → ${e.new}`;
+}
+
+
+fetch('genwatch.json?v='+Date.now()).then(r=>r.json()).then(render).catch(e=>{
+  document.getElementById('freshness').textContent = 'Data file could not be loaded: '+e;
+});
+
+function render(d){
+  const c = d.collection, stale = c.age_hours === null || c.age_hours > 3;
+  document.getElementById('freshness').innerHTML =
+    `<span class="pill ${stale?'stale':'fresh'}">${stale?'⚠ stale':'✓ fresh'}</span> ` +
+    `last collected ${c.last||'never'} (${c.age_hours ?? '?'} h ago) · ` +
+    `${c.runs_ok} successful runs, ${c.runs_failed} failed · recording since ${c.first||'-'}`;
+
+  const n = d.now || {};
+  const tiles = [
+    ['Active', n.active, 'in consensus'],
+    ['Quarantined', n.quarantined, 'held out'],
+    ['Inactive', n.inactive, 'registered, not running'],
+    ['Total nodes', n.total, 'across Asimov and Bradbury'],
+  ];
+  document.getElementById('tiles').innerHTML = tiles.map(([k,v,note])=>
+    `<div class="tile"><div class="k">${k}</div><div class="v">${v ?? '-'}</div>
+     <div class="n">${note}</div></div>`).join('');
+
+  document.getElementById('legend').innerHTML = Object.keys(F).map(k=>
+    `<span><i class="sw" style="background:${F[k]}"></i>${k}</span>`).join('');
+
+  drawChart(d.series);
+
+  const ch = d.chain || {};
+  const portalByNet = {};
+  (d.telemetry.rows||[]).forEach(()=>{});
+  const chainRows = Object.keys(ch).map(net=>{
+    const c = ch[net];
+    return `<div class="bar-row" style="grid-template-columns:160px 1fr 1fr">
+      <div><b>${net}</b></div>
+      <div>chain: <b>${c.active_count}</b> active of ${c.validators_count}, ${c.quarantined} quarantined,
+           ${c.joined_count} ever joined</div>
+      <div class="num" style="text-align:left">min stake ${(Number(c.min_stake)/1e18).toLocaleString('en-US')} GEN</div>
+    </div>`;
+  }).join('');
+  const totalChain = Object.values(ch).reduce((a,c)=>a+(c.active_count||0),0);
+  document.getElementById('chain').innerHTML = chainRows +
+    `<div class="bar-row" style="grid-template-columns:160px 1fr 1fr">
+       <div><b>total</b></div>
+       <div>chain says <b>${totalChain}</b> active</div>
+       <div class="num" style="text-align:left">portal says <b>${(d.now||{}).active ?? '-'}</b></div>
+     </div>`;
+
+  const churn = d.churn || [];
+  const maxChurn = Math.max(1, ...churn.map(c=>c.n));
+  document.getElementById('churn').innerHTML = churn.length ? churn.slice(-14).reverse().map(c=>
+    `<div class="bar-row" style="grid-template-columns:150px 1fr 62px">
+       <div class="mono">${fmt(c.ts)}</div>
+       <div class="bar-track"><div class="bar-fill" style="width:${Math.round(c.n/maxChurn*100)}%;background:var(--series-2)"></div></div>
+       <div class="num">${c.n}</div>
+     </div>`).join('') : '<p class="meta">No status changes recorded yet.</p>';
+
+  const t = d.telemetry, bars = [
+    ['Metrics not reaching Grafana', t.metrics_off, 'var(--critical)'],
+    ['Logs not reaching Grafana', t.logs_off, 'var(--critical)'],
+    ['Running an outdated version', t.stale_version, 'var(--serious)'],
+    ['Clean streak broken', t.streak_zero, 'var(--warning)'],
+  ];
+  document.getElementById('telemetry').innerHTML = bars.map(([label,v,col])=>{
+    const pct = t.n ? Math.round(v/t.n*100) : 0;
+    return `<div class="bar-row"><div>${label}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${col}"></div></div>
+      <div class="num">${v} / ${t.n}</div></div>`;
+  }).join('');
+
+  const tb = document.querySelector('#events tbody');
+  tb.innerHTML = d.events.slice(0,40).map(e=>
+    `<tr><td class="mono">${fmt(e.ts)}</td><td>${e.moniker||'-'}</td><td>${e.network||''}</td>
+     <td>${e.field}</td><td>${change(e)}</td></tr>`).join('');
+  document.getElementById('events-note').textContent = d.events.length
+    ? `${d.events.length} recorded changes so far.`
+    : 'No changes recorded yet. This fills in as the set moves.';
+
+  const nb = document.querySelector('#nodes tbody');
+  nb.innerHTML = t.rows.map(r=>{
+    const bad = s => s === 'shame'
+      ? '<span style="color:var(--critical)">✕ off</span>'
+      : '<span style="color:var(--good)">✓ on</span>';
+    return `<tr><td>${r.moniker||'-'}</td><td>${r.network}</td>
+      <td>${bad(r.metrics_status)}</td><td>${bad(r.logs_status)}</td>
+      <td>${r.version_shame_started_at
+            ? '<span style="color:var(--serious)">✕ outdated since '+r.version_shame_started_at.slice(0,10)+'</span>'
+            : '<span style="color:var(--good)">✓ current</span>'}</td>
+      <td class="mono">${r.clean_streak_days} d</td></tr>`;
+  }).join('');
+}
+
+function drawChart(series){
+  const svg = document.getElementById('chart'), note = document.getElementById('chart-note');
+  const W=900,H=300,L=44,R=96,T=16,B=34;
+  if(!series.length){ note.textContent='No points yet.'; return; }
+  if(series.length===1){
+    note.textContent='One measurement so far, collected '+series[0].ts+
+      '. A line needs at least two points, so the chart appears after the next hourly run.';
+    svg.innerHTML=''; return;
+  }
+  const keys=Object.keys(F);
+  const xs=series.map(s=>Date.parse(s.ts));
+  const x0=Math.min(...xs), x1=Math.max(...xs);
+  const vmax=Math.max(...series.flatMap(s=>keys.map(k=>s[k]||0)));
+  const ymax=Math.ceil(vmax*1.15/10)*10 || 10;
+  const px=t=>L+(x1===x0?0:(t-x0)/(x1-x0))*(W-L-R);
+  const py=v=>H-B-(v/ymax)*(H-T-B);
+  let g='';
+  for(let i=0;i<=4;i++){ const v=ymax*i/4, y=py(v);
+    g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1"/>
+        <text x="${L-8}" y="${y+4}" text-anchor="end" font-size="11" fill="var(--text-muted)">${Math.round(v)}</text>`; }
+  // Подписи оси ставим только если между ними хватает места: при частых замерах
+  // соседние метки иначе наезжают друг на друга (поймано на первом же рендере).
+  let lastX=-1e9;
+  [0, Math.floor(series.length/2), series.length-1]
+    .filter((v,i,a)=>a.indexOf(v)===i)
+    .forEach(i=>{ const s=series[i], x=px(Date.parse(s.ts));
+      if(x-lastX < 90) return; lastX=x;
+      g+=`<text x="${x}" y="${H-12}" text-anchor="middle" font-size="11"
+           fill="var(--text-muted)">${fmt(s.ts)}</text>`; });
+  keys.forEach(k=>{
+    const pts=series.map(s=>`${px(Date.parse(s.ts))},${py(s[k]||0)}`).join(' ');
+    g+=`<polyline points="${pts}" fill="none" stroke="${F[k]}" stroke-width="2"
+         stroke-linejoin="round" stroke-linecap="round"/>`;
+    const last=series[series.length-1];
+    g+=`<circle cx="${px(Date.parse(last.ts))}" cy="${py(last[k]||0)}" r="4" fill="${F[k]}"
+         stroke="var(--surface-1)" stroke-width="2"/>
+        <text x="${px(Date.parse(last.ts))+10}" y="${py(last[k]||0)+4}" font-size="12"
+         fill="var(--text-secondary)">${k} ${last[k]??''}</text>`;
+  });
+  svg.innerHTML=g;
+  svg.onmousemove=ev=>{
+    const r=svg.getBoundingClientRect(), sx=(ev.clientX-r.left)/r.width*W;
+    let best=0,bd=1e9;
+    series.forEach((s,i)=>{const d=Math.abs(px(Date.parse(s.ts))-sx); if(d<bd){bd=d;best=i;}});
+    const s=series[best];
+    tip.style.opacity=1; tip.style.left=(ev.clientX+14)+'px'; tip.style.top=(ev.clientY+14)+'px';
+    tip.innerHTML=`<b>${s.ts}</b><br>`+keys.map(k=>
+      `<i class="sw" style="background:${F[k]}"></i> ${k}: ${s[k]}`).join('<br>');
+  };
+  svg.onmouseleave=()=>{tip.style.opacity=0;};
+  note.textContent=`${series.length} hourly measurements since ${series[0].ts}.`;
+}
+</script>
+</body>
+</html>
