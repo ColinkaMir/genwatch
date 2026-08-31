@@ -90,7 +90,23 @@ def main():
         "churn": churn,
         "events": events,
     }
+    # Отдельный health-эндпоинт: его проверяет наш же контракт на Studionet.
+    # Значение status не константа, иначе проверять было бы нечего: оно зависит
+    # от того, был ли удачный сбор за последние три часа.
+    healthy = age_h is not None and age_h <= 3 and runs_ok > 0
+    health = {
+        "status": "ok" if healthy else "degraded",
+        "last_collection": last,
+        "age_hours": age_h,
+        "runs_ok": runs_ok,
+        "runs_failed": runs_fail,
+        "service": "genwatch-collector",
+    }
+
     os.makedirs(OUT_DIR, exist_ok=True)
+    with open(os.path.join(OUT_DIR, "health.json"), "w", encoding="utf-8") as f:
+        json.dump(health, f, ensure_ascii=False)
+
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
     print(f"{OUT}: точек {len(series)}, нод в телеметрии {n}, событий {len(events)}")

@@ -111,8 +111,31 @@ docker run --rm -v "$PWD":/w -w /w python:3.12-slim \
   sh -c "pip install -q genvm-linter && genvm-lint check contracts/validator_watch.py"
 ```
 
-Current state: `lint passed (3 checks)`, `validation passed`, 6 methods (4 view, 2 write). The ABI
-schema is committed as `contracts/validator_watch.abi.json`.
+### Deployed and working
+
+Studionet: [`0x0e9708cf4D4A0673468DC31c5b2261af6CD96C2e`](https://explorer-studio.genlayer.com/address/0x0e9708cf4D4A0673468DC31c5b2261af6CD96C2e)
+
+The first target it watches is this project's own collector:
+`https://genwatch.prooflines.org/health.json`, which reports `status: ok` only when a collection
+succeeded within the last three hours. Nothing about that value is hardcoded, so the contract has
+something real to disagree with.
+
+```bash
+genlayer call 0x0e9708cf4D4A0673468DC31c5b2261af6CD96C2e get_target --args genwatch-collector
+# checks_total: 2, checks_up: 2, last_verdict: 'up', uptime_bps: 10000
+```
+
+`lint passed (3 checks)`, `validation passed`, 6 methods (4 view, 2 write). The ABI schema is
+committed as `contracts/validator_watch.abi.json`.
+
+Two things found while getting there, both worth knowing if you write a contract that touches the web:
+
+- The docs show `response.status_code`. The SDK has `Response.status`. Using the documented name
+  fails at runtime with `AttributeError`, and the validators agree on the error, so the transaction
+  is accepted with an execution error rather than rejected.
+- On one accepted `check` transaction, 2 of 6 validator executions returned ERROR while the majority
+  succeeded and the state updated correctly. The cause is not visible from outside:
+  `gen_dbg_traceTransaction` is documented for Bradbury but returns `Method not found` on Studionet.
 
 Known snag worth writing down: `genvm-lint 0.11.0` suggests runner
 `1zr6nqk597d97kg0dyxg0shhrykx5v02zjgnyrajapy4wlqvfvwh`, and then fails to load it with

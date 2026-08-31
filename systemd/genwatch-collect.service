@@ -10,6 +10,7 @@ WorkingDirectory=/home/solana/claude-anafra/genwatch/collector
 ExecStart=/usr/bin/python3 /home/solana/claude-anafra/genwatch/collector/genwatch_collect.py
 ExecStartPost=/usr/bin/python3 /home/solana/claude-anafra/genwatch/dashboard/export.py
 ExecStartPost=/bin/cp /home/solana/claude-anafra/genwatch/data/export/genwatch.json /var/www/proofline-public/genwatch/genwatch.json
+ExecStartPost=/bin/cp /home/solana/claude-anafra/genwatch/data/export/health.json /var/www/proofline-public/genwatch/health.json
 TimeoutStartSec=300
 
 [Install]

@@ -108,8 +108,13 @@ class ValidatorWatch(gl.Contract):
                 response = gl.nondet.web.request(url, method="GET")
             except Exception:
                 return "down:unreachable"
-            if response.status_code != 200:
-                return "down:http-" + str(response.status_code)
+            # Поле называется `status`, а не `status_code`: в документации
+            # (developers/intelligent-contracts/features/web-access) написано
+            # второе, но в SDK его нет, и контракт падал с AttributeError.
+            if response.status != 200:
+                return "down:http-" + str(response.status)
+            if response.body is None:
+                return "down:empty-body"
             try:
                 body = json.loads(response.body.decode("utf-8"))
             except Exception:
